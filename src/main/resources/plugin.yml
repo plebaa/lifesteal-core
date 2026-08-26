@@ -1,0 +1,38 @@
+name: LifeStealCore
+version: '${project.version}'
+main: net.plebaa.lifestealcore.LifeStealCore
+api-version: '1.20'
+description: Heart-transfer survival core with tamper-proof physical heart tokens.
+author: plebaa
+website: https://github.com/plebaa
+
+commands:
+  lifesteal:
+    description: Root command for heart management.
+    aliases: [ls, hearts]
+    usage: /<command> <withdraw|give|take|set|reload>
+
+permissions:
+  lifesteal.user:
+    description: Access to player-facing heart withdrawals.
+    default: true
+  lifesteal.admin:
+    description: Grants every administrative sub-command.
+    default: op
+    children:
+      lifesteal.admin.give: true
+      lifesteal.admin.take: true
+      lifesteal.admin.set: true
+      lifesteal.admin.reload: true
+  lifesteal.admin.give:
+    description: Grant physical heart tokens to players.
+    default: false
+  lifesteal.admin.take:
+    description: Remove hearts from players.
+    default: false
+  lifesteal.admin.set:
+    description: Overwrite a player's heart total.
+    default: false
+  lifesteal.admin.reload:
+    description: Reload the plugin configuration at runtime.
+    default: false

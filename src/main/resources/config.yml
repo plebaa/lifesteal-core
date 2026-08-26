@@ -1,0 +1,68 @@
+# ---------------------------------------------------------------------------
+# LifeStealCore - heart economy configuration
+#
+# Text fields accept MiniMessage (https://docs.advntr.dev/minimessage/format.html).
+# Every message resolves the global <prefix> tag; per-message placeholders are
+# documented next to their key. Angle brackets used as literal usage hints are
+# preserved verbatim by the lenient parser.
+# ---------------------------------------------------------------------------
+
+settings:
+  hearts:
+    # Hearts granted on first join.
+    starting: 10
+    # Reaching this floor triggers the elimination routine below.
+    minimum: 5
+    # Hard ceiling applied to the max-health attribute.
+    maximum: 40
+    # Hearts moved from victim to killer on a validated PvP kill.
+    transfer-on-kill: 1
+    # Hearts granted per consumed heart token.
+    grant-per-token: 1
+
+token:
+  # Item type used as the physical heart token.
+  material: RED_DYE
+  glow: true
+  # CustomModelData for resource-pack integration; set to -1 to disable.
+  custom-model-data: -1
+  name: "<gradient:#ff3d3d:#ff9d00><bold>Heart</bold></gradient>"
+  lore:
+    - "<gray>Consume to permanently gain</gray> <red>+1 heart</red><gray>.</gray>"
+    - ""
+    - "<dark_gray>Right-click to use</dark_gray>"
+
+elimination:
+  # Broadcast when a player hits the heart floor. Placeholders: <player>
+  broadcast: "<dark_red>☠</dark_red> <red><player></red> <gray>ran out of hearts.</gray>"
+  # Console commands dispatched on elimination. Placeholders: %player%, %uuid%
+  commands:
+    - "ban %player% You ran out of hearts."
+
+messages:
+  prefix: "<dark_gray>[<gradient:#ff3d3d:#ff9d00>Lifesteal</gradient><dark_gray>] "
+  no-permission: "<red>Missing permission:</red> <gray><permission></gray>"
+  player-not-found: "<red>No online player named</red> <gray><input></gray><red>.</red>"
+  players-only: "<red>Only players can run this command.</red>"
+  invalid-amount: "<red>Not a positive whole number:</red> <gray><input></gray>"
+  usage-admin: "<gray>Usage:</gray> <white>/lifesteal <give|take|set> <player> <amount></white>"
+  usage-withdraw: "<gray>Usage:</gray> <white>/lifesteal withdraw <amount></white>"
+  # kill-attacker / kill-victim placeholders: <attacker>, <victim>, <amount>, <total>
+  kill-attacker: "<prefix><green>You claimed</green> <red><amount> ❤</red> <gray>from</gray> <white><victim></white> <dark_gray>(<total> ❤)</dark_gray>"
+  kill-victim: "<prefix><red><attacker> claimed</red> <red><amount> ❤</red> <gray>from you</gray> <dark_gray>(<total> ❤)</dark_gray>"
+  # token-consumed placeholders: <amount>, <total>
+  token-consumed: "<prefix><green>Consumed a heart:</green> <red>+<amount> ❤</red> <dark_gray>(<total> ❤)</dark_gray>"
+  # token-max-reached placeholders: <maximum>
+  token-max-reached: "<prefix><red>You already reached</red> <white><maximum> ❤</white><red>.</red>"
+  # withdraw-success placeholders: <amount>, <total>
+  withdraw-success: "<prefix><gray>Withdrew</gray> <red><amount> ❤</red> <dark_gray>(<total> ❤ remaining)</dark_gray>"
+  # withdraw-denied placeholders: <minimum>
+  withdraw-denied: "<prefix><red>You cannot fall below</red> <white><minimum> ❤</white><red>.</red>"
+  # admin-give placeholders: <player>, <amount>
+  admin-give: "<prefix><gray>Gave</gray> <white><amount> ❤</white> <gray>to</gray> <white><player></white><gray>.</gray>"
+  # admin-take placeholders: <player>, <amount>, <total>
+  admin-take: "<prefix><gray>Removed</gray> <white><amount> ❤</white> <gray>from</gray> <white><player></white> <dark_gray>(now <total> ❤)</dark_gray>"
+  # admin-set placeholders: <player>, <total>
+  admin-set: "<prefix><gray>Set</gray> <white><player></white> <gray>to</gray> <white><total> ❤</white><gray>.</gray>"
+  reloaded: "<prefix><green>Configuration reloaded.</green>"
+  reload-failed: "<prefix><red>Reload failed, keeping previous configuration.</red>"
